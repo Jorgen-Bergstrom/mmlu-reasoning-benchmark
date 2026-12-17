@@ -91,6 +91,11 @@ MODEL_REGISTRY = {
         "server_args": "-ngl 99 -ctk q4_0 -ctv q4_0 -fa on --jinja",
         "notes": "more aggressive quant, for the quant-recovery comparison",
     },
+    "qwen4-35B-A3B": {
+        "gguf": str(Path.home() / "models/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"),
+        "server_args": "-ngl 99 -cmoe --moe-cache-mib 10000 -ot per_layer_token_embd=CPU -fa on -ctk q8_0 -ctv q8_0 --jinja",
+        "notes": "QWEN4 paired reasoning run | MoE cache on CPU; use ctx 32768 on 16 GB",
+    },
 }
 
 # --------------------------------------------------------------------------
